@@ -30,7 +30,11 @@
 
 ### 1.1 Latar Belakang dan Identifikasi Masalah
 
-Pemesanan tiket (konser, seminar, bioskop, transportasi, dan sejenisnya) masih banyak dilakukan secara manual atau melalui antrean langsung. Hal ini menimbulkan beberapa masalah:
+Saat ini, proses pemesanan tiket bus secara konvensional masih dapat menyulitkan calon penumpang. Pengguna terkadang harus datang langsung ke terminal atau loket untuk memperoleh informasi mengenai jadwal keberangkatan, harga tiket, dan ketersediaan kursi.
+
+Selain itu, proses pemesanan yang dilakukan secara manual dapat menimbulkan beberapa kendala, seperti keterbatasan informasi, kesalahan pencatatan data penumpang, serta kesulitan dalam memperoleh bukti pemesanan.
+
+Berdasarkan kondisi tersebut, diperlukan sistem informasi pemesanan tiket online yang dapat mengintegrasikan proses pencarian perjalanan, pemilihan kursi, pemesanan, pembayaran, hingga penerbitan e-tiket dalam satu aplikasi. Hal ini menimbulkan beberapa masalah:
 
 - Calon pembeli harus datang langsung ke lokasi sehingga memakan waktu dan biaya.
 - Ketersediaan tiket sulit diketahui secara real-time, sehingga berisiko terjadi pemesanan ganda atau tiket habis tanpa informasi.
@@ -38,7 +42,7 @@ Pemesanan tiket (konser, seminar, bioskop, transportasi, dan sejenisnya) masih b
 - Pengelola kesulitan membuat rekap dan laporan penjualan.
 - Proses pembayaran dan bukti pembelian tidak terdokumentasi dengan baik.
 
-Berdasarkan masalah tersebut, dibutuhkan sebuah sistem pemesanan tiket online yang memungkinkan pelanggan melihat event, memesan, dan membayar tiket secara daring, serta membantu admin mengelola event dan memantau penjualan.
+Berdasarkan masalah tersebut, dibutuhkan sebuah sistem pemesanan tiket online yang memungkinkan pelanggan melihat pencarian perjalanan, pemilihan kursi, pemesanan, pembayaran, hingga penerbitan e-tiket dalam satu aplikasi.
 
 ### 1.2 Tujuan Pengembangan Sistem
 

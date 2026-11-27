@@ -1,584 +1,556 @@
-# Sistem Pemesanan Tiket Online
-
-**Tugas Besar – Analisis dan Desain Perangkat Lunak**
-
-## Anggota Kelompok
-
-| No | Nama | NIM | Fitur Tanggung Jawab |
-|----|------|-----|----------------------|
-| 1 | Mohammad Amartana Nibras | 60225147 | Registrasi dan Login Pengguna |
-| 2 | Abhirama Randhu Pattra | 60225129 | Pengelolaan Event dan Tiket (Admin) |
-| 3 | Bagus Widagdo | 60225119 | Pemesanan dan Pembayaran Tiket |
-| 4 | Zaki Rahul Fawas | 60225135 | Laporan Penjualan Tiket |
-
-> Pembagian fitur di atas dapat disesuaikan. Aturan utamanya: fitur pada Activity Diagram dan Sequence Diagram setiap anggota harus sama dengan fitur yang ia implementasikan.
-
-## Daftar Isi
-
-1. [Analisis Kebutuhan Sistem](#1-analisis-kebutuhan-sistem)
-2. [Pemodelan Sistem Menggunakan UML](#2-pemodelan-sistem-menggunakan-uml)
-   - [Use Case Diagram](#a-use-case-diagram)
-   - [Class Diagram](#b-class-diagram)
-   - [Activity Diagram](#c-activity-diagram)
-   - [Sequence Diagram](#d-sequence-diagram)
-3. [Pembagian Tugas](#3-pembagian-tugas)
-4. [Struktur Repository](#4-struktur-repository)
-
+# 🚌 Sistem Informasi Pemesanan Tiket Bus Online
+ 
+Tugas Besar **Analisis dan Desain Perangkat Lunak (ADPL)** – Program Studi Informatika
+ 
+Sistem informasi untuk memesan tiket **bus antarkota** secara online: mulai dari pencarian perjalanan, pemilihan kursi, pengisian data penumpang, simulasi pembayaran, hingga penerbitan e-tiket.
+ 
 ---
-
-## 1. Analisis Kebutuhan Sistem
-
-### 1.1 Latar Belakang dan Identifikasi Masalah
-
-Saat ini, proses pemesanan tiket bus secara konvensional masih dapat menyulitkan calon penumpang. Pengguna terkadang harus datang langsung ke terminal atau loket untuk memperoleh informasi mengenai jadwal keberangkatan, harga tiket, dan ketersediaan kursi.
-
-Selain itu, proses pemesanan yang dilakukan secara manual dapat menimbulkan beberapa kendala, seperti keterbatasan informasi, kesalahan pencatatan data penumpang, serta kesulitan dalam memperoleh bukti pemesanan.
-
-Berdasarkan kondisi tersebut, diperlukan sistem informasi pemesanan tiket online yang dapat mengintegrasikan proses pencarian perjalanan, pemilihan kursi, pemesanan, pembayaran, hingga penerbitan e-tiket dalam satu aplikasi. Hal ini menimbulkan beberapa masalah:
-
-- Calon pembeli harus datang langsung ke lokasi sehingga memakan waktu dan biaya.
-- Ketersediaan tiket sulit diketahui secara real-time, sehingga berisiko terjadi pemesanan ganda atau tiket habis tanpa informasi.
-- Pencatatan transaksi secara manual rentan salah hitung dan kehilangan data.
-- Pengelola kesulitan membuat rekap dan laporan penjualan.
-- Proses pembayaran dan bukti pembelian tidak terdokumentasi dengan baik.
-
-Berdasarkan masalah tersebut, dibutuhkan sebuah sistem pemesanan tiket online yang memungkinkan pelanggan melihat pencarian perjalanan, pemilihan kursi, pemesanan, pembayaran, hingga penerbitan e-tiket dalam satu aplikasi.
-
-### 1.2 Tujuan Pengembangan Sistem
-
-1. Memudahkan pelanggan mencari, memesan, dan membayar tiket kapan saja dan di mana saja.
-2. Menyediakan informasi ketersediaan tiket secara real-time.
-3. Mengurangi kesalahan pencatatan transaksi dengan pengelolaan data terpusat.
-4. Membantu admin mengelola event, kategori tiket, dan stok tiket.
-5. Menyediakan laporan penjualan yang akurat untuk pengambilan keputusan.
-
-### 1.3 Identifikasi Pengguna / Aktor
-
-| Aktor | Deskripsi |
-|-------|-----------|
-| Pelanggan | Pengguna yang mencari event, memesan tiket, membayar, dan melihat riwayat pesanan. |
-| Admin | Pengelola sistem yang mengelola event, tiket, dan melihat laporan penjualan. |
-| Sistem Pembayaran (aktor eksternal) | Layanan pihak ketiga (payment gateway) yang memverifikasi pembayaran. |
-
-### 1.4 Teknik Pengumpulan Kebutuhan
-
-| Teknik | Pelaksanaan |
-|--------|-------------|
-| Studi dokumen | Mempelajari alur sistem tiket yang sudah ada (misalnya situs pemesanan tiket populer) beserta dokumentasinya. |
-| Observasi | Mengamati alur pemesanan tiket pada aplikasi/situs sejenis untuk mengidentifikasi fitur utama. |
-| Wawancara | Wawancara singkat dengan calon pengguna (teman/mahasiswa yang pernah membeli tiket online) dan, jika memungkinkan, penyelenggara acara. |
-
-> Catatan untuk kelompok: sesuaikan bagian ini dengan teknik yang benar-benar kalian lakukan, lalu tambahkan hasilnya (misalnya daftar pertanyaan wawancara dan ringkasan jawaban).
-
-### 1.5 Kebutuhan Fungsional (Functional Requirements)
-
+ 
+## 👥 Anggota Kelompok
+ 
+| No | Nama | NIM | Tanggung Jawab | FR |
+|----|------|-----|----------------|----|
+| 1 | Mohammad Amartana Nibras | 60225147 | Registrasi, login, dan logout | FR-01, FR-02 |
+| 2 | Abhirama Randhu Pattra | 60225129 | Pencarian perjalanan dan pemilihan kursi | FR-03, FR-04, FR-05 |
+| 3 | Bagus Widagdo | 60225119 | Data penumpang, pemesanan, dan pembayaran | FR-06, FR-07, FR-08 |
+| 4 | Zaki Rahul Fawas | 60225135 | E-tiket, riwayat pemesanan, dan pengelolaan admin | FR-09, FR-10, FR-11, FR-12 |
+ 
+> Pembagian anggota 3 dan 4 disesuaikan dari pembagian awal (3 anggota). Ubah bila kelompok sepakat berbeda.
+ 
+---
+ 
+## 📌 Latar Belakang
+ 
+Pemesanan tiket bus secara konvensional menyulitkan calon penumpang: informasi jadwal dan harga tersebar, ketersediaan kursi tidak pasti, data penumpang dicatat manual sehingga rawan salah, dan bukti pemesanan sulit diakses kembali. Sistem ini mengintegrasikan seluruh proses tersebut dalam satu aplikasi.
+ 
+**Permasalahan utama**
+ 
+1. Informasi jadwal bus sulit diperoleh dengan cepat.
+2. Harga dan ketersediaan kursi sulit diketahui langsung.
+3. Pemilihan kursi berpotensi menimbulkan pemesanan ganda.
+4. Pencatatan data penumpang manual rawan kesalahan.
+5. Pemesanan dan pembayaran belum terintegrasi.
+6. Bukti pemesanan sulit diperoleh kembali.
+7. Admin membutuhkan pengelolaan data bus, rute, jadwal, dan harga yang terstruktur.
+> Analisis awal didasarkan pada studi dokumen dan skenario proses, bukan wawancara langsung.
+ 
+---
+ 
+## 🎭 Aktor
+ 
+| Aktor | Peran |
+|-------|-------|
+| **Pelanggan** | Registrasi, login, mencari perjalanan, memilih kursi, mengisi data penumpang, memesan, membayar (simulasi), melihat e-tiket dan riwayat |
+| **Admin** | Login, mengelola data bus, rute, jadwal, dan harga tiket, serta memantau pemesanan dan transaksi |
+ 
+---
+ 
+## ✅ Kebutuhan Fungsional
+ 
 | Kode | Kebutuhan | Aktor |
 |------|-----------|-------|
-| FR-01 | Sistem menyediakan fitur registrasi akun pelanggan. | Pelanggan |
-| FR-02 | Sistem menyediakan fitur login dan logout pengguna. | Pelanggan, Admin |
-| FR-03 | Pelanggan dapat melihat daftar event dan mencari event berdasarkan nama, kategori, atau tanggal. | Pelanggan |
-| FR-04 | Pelanggan dapat melihat detail event beserta kategori tiket, harga, dan ketersediaan. | Pelanggan |
-| FR-05 | Pelanggan dapat memesan tiket dengan memilih kategori dan jumlah tiket. | Pelanggan |
-| FR-06 | Sistem memvalidasi ketersediaan tiket sebelum pesanan dibuat. | Sistem |
-| FR-07 | Pelanggan dapat melakukan pembayaran pesanan melalui metode pembayaran yang tersedia. | Pelanggan, Sistem Pembayaran |
-| FR-08 | Sistem menerbitkan e-tiket (kode tiket/QR) setelah pembayaran berhasil. | Sistem |
-| FR-09 | Pelanggan dapat melihat riwayat pesanan dan status pembayaran. | Pelanggan |
-| FR-10 | Pelanggan dapat membatalkan pesanan yang belum dibayar. | Pelanggan |
-| FR-11 | Admin dapat mengelola data event (tambah, ubah, hapus, lihat). | Admin |
-| FR-12 | Admin dapat mengelola kategori tiket, harga, dan kuota tiket pada setiap event. | Admin |
-| FR-13 | Sistem dapat menghasilkan laporan penjualan berdasarkan periode dan event. | Admin |
-| FR-14 | Admin dapat mengekspor laporan penjualan (misalnya PDF atau Excel). | Admin |
-
-### 1.6 Kebutuhan Non-Fungsional (Non-Functional Requirements)
-
+| FR-01 | Registrasi akun pelanggan | Pelanggan |
+| FR-02 | Login dan logout (pelanggan dan admin) | Pelanggan, Admin |
+| FR-03 | Pencarian perjalanan berdasarkan kota asal, kota tujuan, dan tanggal | Pelanggan |
+| FR-04 | Menampilkan daftar perjalanan beserta jadwal, harga, dan ketersediaan kursi | Pelanggan |
+| FR-05 | Memilih kursi yang masih tersedia | Pelanggan |
+| FR-06 | Mengisi dan menyimpan data penumpang | Pelanggan |
+| FR-07 | Membuat pesanan dan menghitung total pembayaran | Pelanggan |
+| FR-08 | Simulasi pembayaran dan melihat status pembayaran | Pelanggan |
+| FR-09 | Penerbitan e-tiket setelah pembayaran berhasil | Sistem |
+| FR-10 | Melihat riwayat pemesanan dan detail e-tiket | Pelanggan |
+| FR-11 | Mengelola data bus, rute, dan jadwal | Admin |
+| FR-12 | Melihat daftar pemesanan dan status transaksi | Admin |
+ 
+## 🛡️ Kebutuhan Non-Fungsional
+ 
 | Kode | Aspek | Kebutuhan |
 |------|-------|-----------|
-| NFR-01 | Keamanan | Kata sandi disimpan dalam bentuk terenkripsi (hash) dan seluruh komunikasi menggunakan HTTPS. |
-| NFR-02 | Keamanan | Hak akses dibatasi berdasarkan peran (Pelanggan dan Admin). |
-| NFR-03 | Kinerja | Halaman utama dan pencarian event dimuat maksimal 3 detik pada kondisi normal. |
-| NFR-04 | Kinerja | Sistem mampu menangani minimal 100 pengguna aktif secara bersamaan. |
-| NFR-05 | Kemudahan penggunaan | Antarmuka sederhana, responsif, dan dapat digunakan di perangkat desktop maupun seluler. |
-| NFR-06 | Ketersediaan | Sistem tersedia minimal 99% waktu operasional. |
-| NFR-07 | Integritas data | Stok tiket tidak boleh terjual melebihi kuota, meskipun terjadi pemesanan bersamaan. |
-| NFR-08 | Keandalan | Data transaksi dicadangkan (backup) secara berkala. |
-
+| NFR-01 | Keamanan | Kata sandi di-hash pada implementasi nyata; akses admin dibatasi hak akses |
+| NFR-02 | Kinerja | Pencarian dan daftar perjalanan merespons dalam waktu wajar |
+| NFR-03 | Kemudahan penggunaan | Antarmuka berbahasa Indonesia dengan navigasi konsisten |
+| NFR-04 | Keandalan data | Kursi yang sudah dipesan tidak ditawarkan kembali pada jadwal yang sama |
+| NFR-05 | Kompatibilitas | Responsif di komputer dan ponsel |
+| NFR-06 | Ketersediaan | Dapat diakses selama layanan pemesanan beroperasi |
+ 
 ---
-
-## 2. Pemodelan Sistem Menggunakan UML
-
-> Diagram di bawah ditulis dalam sintaks **Mermaid** sebagai draf agar langsung tampil di GitHub/GitLab. Untuk laporan akhir, gambar ulang dengan tools UML (draw.io, StarUML, atau Visual Paradigm), lalu simpan hasilnya di folder `docs/diagram/`.
-
-### a. Use Case Diagram
-
-Satu diagram untuk seluruh sistem.
-
-```mermaid
-flowchart LR
-    Pelanggan((Pelanggan))
-    Admin((Admin))
-    Bayar((Sistem Pembayaran))
-
-    subgraph Sistem["Sistem Pemesanan Tiket Online"]
-        UC01([UC-01 Registrasi])
-        UC02([UC-02 Login])
-        UC03([UC-03 Cari Event])
-        UC04([UC-04 Lihat Detail Event])
-        UC05([UC-05 Pesan Tiket])
-        UC06([UC-06 Validasi Ketersediaan])
-        UC07([UC-07 Pembayaran])
-        UC08([UC-08 Terbitkan E-Tiket])
-        UC09([UC-09 Lihat Riwayat Pesanan])
-        UC10([UC-10 Batalkan Pesanan])
-        UC11([UC-11 Kelola Event])
-        UC12([UC-12 Kelola Kategori dan Kuota Tiket])
-        UC13([UC-13 Lihat Laporan Penjualan])
-        UC14([UC-14 Ekspor Laporan])
-    end
-
-    Pelanggan --- UC01
-    Pelanggan --- UC02
-    Pelanggan --- UC03
-    Pelanggan --- UC04
-    Pelanggan --- UC05
-    Pelanggan --- UC07
-    Pelanggan --- UC09
-    Pelanggan --- UC10
-    Admin --- UC02
-    Admin --- UC11
-    Admin --- UC12
-    Admin --- UC13
-    Bayar --- UC07
-
-    UC05 -. "«include»" .-> UC06
-    UC05 -. "«include»" .-> UC02
-    UC07 -. "«include»" .-> UC08
-    UC10 -. "«extend»" .-> UC09
-    UC14 -. "«extend»" .-> UC13
-    UC03 -. "«include»" .-> UC04
-```
-
+ 
+## 🚧 Batasan Sistem
+ 
+- Fokus pada tiket bus antarkota dengan dua aktor: Pelanggan dan Admin.
+- Pelanggan wajib memiliki akun untuk memesan.
+- Pembayaran hanya **simulasi** (tanpa payment gateway).
+- E-tiket diterbitkan setelah pembayaran simulasi dikonfirmasi.
+- Dibuat sebagai prototype untuk demonstrasi tugas besar.
+---
+ 
+## 📐 Pemodelan UML
+ 
+File diagram (draw.io): `diagram/Diagram_ADPL_Pemesanan_Tiket_Online_Rapi_1.drawio` (versi rapi) dan `diagram/Diagram_ADPL_Pemesanan_Tiket_Online_1.drawio`. Keduanya berisi tab **Use Case Diagram** dan **Class Diagram**.
+ 
+### Use Case Diagram
+ 
+| Aktor | Use Case |
+|-------|----------|
+| **Pelanggan** | Registrasi Akun, Login, Logout, Cari Perjalanan, Lihat Jadwal dan Harga, Pilih Kursi, Isi Data Penumpang, Buat Pesanan, Simulasi Pembayaran, Lihat Status Pembayaran, Lihat E-Tiket, Lihat Riwayat Pemesanan |
+| **Admin** | Login, Kelola Data Bus, Kelola Data Rute, Kelola Jadwal dan Harga, Lihat Pemesanan dan Transaksi |
+ 
 **Deskripsi Use Case**
-
-| ID | Nama | Aktor | Deskripsi | Prasyarat | Hasil |
-|----|------|-------|-----------|-----------|-------|
-| UC-01 | Registrasi | Pelanggan | Pelanggan membuat akun baru dengan mengisi nama, email, dan kata sandi. | Belum memiliki akun | Akun baru tersimpan |
-| UC-02 | Login | Pelanggan, Admin | Pengguna masuk ke sistem dengan email dan kata sandi. | Akun sudah terdaftar | Pengguna masuk sesuai perannya |
-| UC-03 | Cari Event | Pelanggan | Pelanggan mencari event berdasarkan nama, kategori, atau tanggal. | - | Daftar event ditampilkan |
-| UC-04 | Lihat Detail Event | Pelanggan | Menampilkan informasi lengkap event, kategori tiket, harga, dan sisa kuota. | Event tersedia | Detail event tampil |
-| UC-05 | Pesan Tiket | Pelanggan | Pelanggan memilih kategori dan jumlah tiket lalu membuat pesanan. | Sudah login | Pesanan berstatus "Menunggu Pembayaran" |
-| UC-06 | Validasi Ketersediaan | Sistem | Sistem memeriksa kuota tiket sebelum pesanan dibuat. | Pesanan diajukan | Pesanan valid atau ditolak |
-| UC-07 | Pembayaran | Pelanggan, Sistem Pembayaran | Pelanggan membayar pesanan dan sistem memverifikasi pembayaran. | Pesanan menunggu pembayaran | Status pesanan menjadi "Lunas" |
-| UC-08 | Terbitkan E-Tiket | Sistem | Sistem membuat kode tiket/QR setelah pembayaran berhasil. | Pembayaran berhasil | E-tiket tersedia |
-| UC-09 | Lihat Riwayat Pesanan | Pelanggan | Menampilkan daftar pesanan beserta statusnya. | Sudah login | Riwayat tampil |
-| UC-10 | Batalkan Pesanan | Pelanggan | Pelanggan membatalkan pesanan yang belum dibayar. | Pesanan belum dibayar | Pesanan batal, kuota dikembalikan |
-| UC-11 | Kelola Event | Admin | Admin menambah, mengubah, menghapus, dan melihat data event. | Login sebagai admin | Data event diperbarui |
-| UC-12 | Kelola Kategori dan Kuota Tiket | Admin | Admin mengatur kategori tiket, harga, dan kuota. | Event sudah ada | Data tiket diperbarui |
-| UC-13 | Lihat Laporan Penjualan | Admin | Admin melihat rekap penjualan berdasarkan periode dan event. | Login sebagai admin | Laporan tampil |
-| UC-14 | Ekspor Laporan | Admin | Admin mengunduh laporan dalam format PDF/Excel. | Laporan sudah ditampilkan | File laporan terunduh |
-
-### b. Class Diagram
-
-Satu diagram untuk seluruh sistem (10 class).
-
+ 
+| Kode | Use Case | Aktor | Deskripsi | FR | PJ |
+|------|----------|-------|-----------|----|----|
+| UC-01 | Registrasi Akun | Pelanggan | Pelanggan membuat akun dengan nama, email, dan kata sandi; email harus unik. | FR-01 | Nibras |
+| UC-02 | Login | Pelanggan, Admin | Pengguna masuk dengan email dan kata sandi; sistem menampilkan halaman sesuai role. | FR-02 | Nibras |
+| UC-03 | Logout | Pelanggan, Admin | Pengguna keluar dan sesi dihapus. | FR-02 | Nibras |
+| UC-04 | Cari Perjalanan | Pelanggan | Mencari bus berdasarkan kota asal, kota tujuan, dan tanggal keberangkatan. | FR-03 | Abhirama |
+| UC-05 | Lihat Jadwal dan Harga | Pelanggan | Melihat daftar bus, jam berangkat, estimasi tiba, harga, dan sisa kursi. | FR-04 | Abhirama |
+| UC-06 | Pilih Kursi | Pelanggan | Memilih kursi yang tersedia pada denah; kursi terisi tidak dapat dipilih. | FR-05 | Abhirama |
+| UC-07 | Isi Data Penumpang | Pelanggan | Mengisi nama dan kontak penumpang untuk setiap kursi terpilih. | FR-06 | Bagus |
+| UC-08 | Buat Pesanan | Pelanggan | Sistem membuat pesanan dan menghitung total biaya. | FR-07 | Bagus |
+| UC-09 | Simulasi Pembayaran | Pelanggan | Pelanggan melakukan pembayaran simulasi dan sistem memperbarui statusnya. | FR-08 | Bagus |
+| UC-10 | Lihat Status Pembayaran | Pelanggan | Melihat apakah pembayaran berhasil atau gagal. | FR-08 | Bagus |
+| UC-11 | Lihat E-Tiket | Pelanggan | Menampilkan e-tiket (kode booking, kode tiket, rute, jadwal, kursi) setelah pembayaran berhasil. | FR-09 | Zaki |
+| UC-12 | Lihat Riwayat Pemesanan | Pelanggan | Melihat daftar pemesanan sebelumnya beserta detailnya. | FR-10 | Zaki |
+| UC-13 | Kelola Data Bus | Admin | Menambah, mengubah, dan menghapus data bus. | FR-11 | Zaki |
+| UC-14 | Kelola Data Rute | Admin | Mengatur kota asal dan kota tujuan. | FR-11 | Zaki |
+| UC-15 | Kelola Jadwal dan Harga | Admin | Mengatur jadwal keberangkatan dan harga tiket. | FR-11 | Zaki |
+| UC-16 | Lihat Pemesanan dan Transaksi | Admin | Memantau daftar pemesanan dan status pembayaran. | FR-12 | Zaki |
+ 
+### Class Diagram
+ 
+11 class: `User`, `Pelanggan`, `Admin`, `Bus`, `Rute`, `Jadwal`, `Kursi`, `Penumpang`, `Pemesanan`, `Pembayaran`, `Tiket`. `Pelanggan` dan `Admin` adalah turunan `User`; `Penumpang` dan `Kursi` ditambahkan untuk memodelkan data penumpang dan pemilihan kursi.
+ 
 ```mermaid
 classDiagram
-    class User {
-        <<abstract>>
-        -idUser : int
-        -nama : String
-        -email : String
-        -password : String
-        +login() boolean
-        +logout() void
-    }
-    class Pelanggan {
-        -noTelepon : String
-        +registrasi() boolean
-        +cariEvent(keyword : String) void
-        +buatPesanan() Pesanan
-        +lihatRiwayat() void
-    }
-    class Admin {
-        -levelAkses : String
-        +kelolaEvent() void
-        +kelolaTiket() void
-        +lihatLaporan() Laporan
-    }
-    class Event {
-        -idEvent : int
-        -namaEvent : String
-        -lokasi : String
-        -tanggal : Date
-        -deskripsi : String
-        +tambahEvent() void
-        +ubahEvent() void
-        +hapusEvent() void
-        +getDetail() String
-    }
-    class KategoriTiket {
-        -idKategori : int
-        -namaKategori : String
-        -harga : double
-        -kuota : int
-        +cekKetersediaan(jumlah : int) boolean
-        +kurangiKuota(jumlah : int) void
-        +kembalikanKuota(jumlah : int) void
-    }
-    class Pesanan {
-        -idPesanan : int
-        -tanggalPesan : Date
-        -status : String
-        -totalHarga : double
-        +hitungTotal() double
-        +ubahStatus(status : String) void
-        +batalkan() void
-    }
-    class DetailPesanan {
-        -jumlah : int
-        -subtotal : double
-        +hitungSubtotal() double
-    }
-    class Pembayaran {
-        -idPembayaran : int
-        -metode : String
-        -jumlahBayar : double
-        -statusBayar : String
-        -waktuBayar : DateTime
-        +prosesPembayaran() boolean
-        +verifikasi() boolean
-    }
-    class Tiket {
-        -kodeTiket : String
-        -statusTiket : String
-        +generateKode() String
-        +kirimEtiket() void
-    }
-    class Laporan {
-        -idLaporan : int
-        -periodeAwal : Date
-        -periodeAkhir : Date
-        -totalPenjualan : double
-        +generate() void
-        +ekspor(format : String) void
-    }
-
     User <|-- Pelanggan
     User <|-- Admin
-    Pelanggan "1" --> "0..*" Pesanan : membuat
-    Admin "1" --> "0..*" Event : mengelola
-    Event "1" *-- "1..*" KategoriTiket : memiliki
-    Pesanan "1" *-- "1..*" DetailPesanan : terdiri dari
-    DetailPesanan "0..*" --> "1" KategoriTiket : merujuk
-    Pesanan "1" -- "0..1" Pembayaran : dibayar dengan
-    Pesanan "1" o-- "1..*" Tiket : menghasilkan
-    Admin "1" ..> "0..*" Laporan : membuat
-    Laporan ..> Pesanan : merangkum
+    Bus "1" --> "0..*" Jadwal
+    Rute "1" --> "0..*" Jadwal
+    Pelanggan "1" --> "0..*" Pemesanan
+    Jadwal "1" --> "0..*" Pemesanan
+    Jadwal "1" --> "1..*" Kursi
+    Pemesanan "1" --> "1..*" Penumpang
+    Pemesanan "1" --> "0..1" Pembayaran
+    Pemesanan "1" --> "0..1" Tiket
+    Kursi "1" --> "0..1" Tiket
+ 
+    class User {
+        +int idUser
+        +string nama
+        +string email
+        +string passwordHash
+        +string role
+        +login()
+        +logout()
+    }
+    class Pelanggan {
+        +int idPelanggan
+        +registrasi()
+        +cariPerjalanan()
+        +pilihKursi()
+        +buatPemesanan()
+        +lihatRiwayat()
+    }
+    class Admin {
+        +int idAdmin
+        +kelolaBus()
+        +kelolaRute()
+        +kelolaJadwal()
+        +pantauPemesanan()
+    }
+    class Bus {
+        +int idBus
+        +string namaBus
+        +string nomorKendaraan
+        +string kelas
+        +int kapasitas
+    }
+    class Rute {
+        +int idRute
+        +string kotaAsal
+        +string kotaTujuan
+    }
+    class Jadwal {
+        +int idJadwal
+        +date tanggalBerangkat
+        +time jamBerangkat
+        +time estimasiTiba
+        +decimal harga
+        +cekKetersediaanKursi()
+    }
+    class Kursi {
+        +int idKursi
+        +string nomorKursi
+        +string status
+        +cekStatus()
+        +ubahStatus()
+    }
+    class Pemesanan {
+        +int idPemesanan
+        +datetime tanggalPemesanan
+        +decimal totalBiaya
+        +string statusPemesanan
+        +buatPesanan()
+        +hitungTotal()
+        +batalkan()
+    }
+    class Penumpang {
+        +int idPenumpang
+        +string nama
+        +string kontak
+        +perbaruiData()
+    }
+    class Pembayaran {
+        +int idPembayaran
+        +string metode
+        +decimal jumlah
+        +datetime tanggalPembayaran
+        +string statusPembayaran
+        +prosesSimulasi()
+        +perbaruiStatus()
+    }
+    class Tiket {
+        +int idTiket
+        +string kodeBooking
+        +string kodeTiket
+        +string nomorKursi
+        +string statusTiket
+        +terbitkan()
+        +tampilkan()
+    }
 ```
-
-### c. Activity Diagram
-
-Setiap anggota membuat minimal 1 diagram untuk fitur masing-masing. Berikut draf awalnya.
-
-#### Anggota 1 – Login Pengguna (Mohammad Amartana Nibras)
-
+ 
+### Activity Diagram Setiap Anggota
+ 
+#### Anggota 1 – Registrasi, Login, dan Logout (Mohammad Amartana Nibras)
+ 
 ```mermaid
 flowchart TD
-    Start((Mulai)) --> A1
-    subgraph Pengguna
-        A1[Buka halaman login] --> A2[Masukkan email dan kata sandi]
-        A2 --> A3[Tekan tombol Login]
+    S([Mulai])
+    subgraph PEL["Pelanggan"]
+        A1["Buka halaman registrasi"]
+        A2["Isi nama, email, kata sandi"]
+        A3["Klik Daftar"]
+        L1["Buka halaman login"]
+        L2["Isi email dan kata sandi"]
+        L3["Klik Masuk"]
+        LG1["Klik Logout"]
     end
-    subgraph Sistem
-        A3 --> S1[Validasi input tidak kosong]
-        S1 --> D1{Input lengkap?}
-        D1 -- Tidak --> S2[Tampilkan pesan data wajib diisi]
-        S2 --> A2
-        D1 -- Ya --> S3[Cek kredensial di database]
-        S3 --> D2{Kredensial valid?}
-        D2 -- Tidak --> S4[Tampilkan pesan email atau kata sandi salah]
-        S4 --> A2
-        D2 -- Ya --> D3{Peran pengguna?}
-        D3 -- Pelanggan --> S5[Arahkan ke halaman beranda pelanggan]
-        D3 -- Admin --> S6[Arahkan ke dashboard admin]
+    subgraph SIS["Sistem"]
+        V1{"Data valid dan email belum terdaftar?"}
+        V2["Simpan akun"]
+        V3["Tampilkan pesan kesalahan"]
+        K1{"Kredensial benar?"}
+        K2["Buat sesi dan tentukan role"]
+        K3["Tampilkan dashboard sesuai role"]
+        K4["Tampilkan pesan login gagal"]
+        LG2["Hapus sesi dan tampilkan halaman login"]
     end
-    S5 --> M1{ }
-    S6 --> M1
-    M1 --> End(((Selesai)))
+    E([Selesai])
+    S --> A1 --> A2 --> A3 --> V1
+    V1 -->|Ya| V2 --> L1 --> L2 --> L3 --> K1
+    V1 -->|Tidak| V3 --> A2
+    K1 -->|Ya| K2 --> K3 --> LG1 --> LG2 --> E
+    K1 -->|Tidak| K4 --> L2
 ```
-
-**Penjelasan alur:** Pengguna membuka halaman login dan memasukkan email serta kata sandi. Sistem memeriksa kelengkapan input. Jika kosong, sistem menampilkan pesan kesalahan dan pengguna mengisi ulang. Jika lengkap, sistem mencocokkan kredensial dengan database. Bila tidak cocok, sistem menampilkan pesan gagal; bila cocok, sistem memeriksa peran lalu mengarahkan pengguna ke beranda pelanggan atau dashboard admin.
-
-#### Anggota 2 – Pengelolaan Event dan Tiket (Abhirama Randhu Pattra)
-
+ 
+#### Anggota 2 – Pencarian Perjalanan dan Pemilihan Kursi (Abhirama Randhu Pattra)
+ 
 ```mermaid
 flowchart TD
-    Start((Mulai)) --> A1
-    subgraph Admin
-        A1[Buka menu Kelola Event] --> A2{Pilih aksi}
-        A2 -- Tambah --> A3[Isi form event dan kategori tiket]
-        A2 -- Ubah --> A4[Pilih event lalu edit data]
-        A2 -- Hapus --> A5[Pilih event lalu konfirmasi hapus]
+    S([Mulai])
+    subgraph PEL["Pelanggan"]
+        A1["Isi kota asal, kota tujuan, tanggal"]
+        A2["Klik Cari"]
+        A3["Pilih perjalanan"]
+        A4["Pilih kursi pada denah"]
+        A5["Klik Lanjutkan"]
     end
-    subgraph Sistem
-        A3 --> S1[Validasi data event]
-        A4 --> S1
-        S1 --> D1{Data valid?}
-        D1 -- Tidak --> S2[Tampilkan pesan kesalahan]
-        S2 --> A2
-        D1 -- Ya --> S3[Simpan perubahan ke database]
-        A5 --> D2{Event sudah memiliki pesanan?}
-        D2 -- Ya --> S4[Tolak penghapusan dan tampilkan peringatan]
-        S4 --> A2
-        D2 -- Tidak --> S5[Hapus event dari database]
-        S3 --> S6[Tampilkan notifikasi berhasil]
-        S5 --> S6
+    subgraph SIS["Sistem"]
+        B1{"Input lengkap?"}
+        B2["Tampilkan pesan input belum lengkap"]
+        B3["Cari jadwal sesuai kriteria"]
+        B4{"Perjalanan ditemukan?"}
+        B5["Tampilkan pesan perjalanan tidak ditemukan"]
+        B6["Tampilkan daftar bus, jadwal, harga, sisa kursi"]
+        B7["Tampilkan denah kursi tersedia dan terisi"]
+        B8{"Kursi masih tersedia?"}
+        B9["Tampilkan pesan kursi sudah terisi"]
+        B10["Tandai kursi terpilih dan lanjut ke data penumpang"]
     end
-    S6 --> End(((Selesai)))
+    E([Selesai])
+    S --> A1 --> A2 --> B1
+    B1 -->|Tidak| B2 --> A1
+    B1 -->|Ya| B3 --> B4
+    B4 -->|Tidak| B5 --> A1
+    B4 -->|Ya| B6 --> A3 --> B7 --> A4 --> A5 --> B8
+    B8 -->|Tidak| B9 --> A4
+    B8 -->|Ya| B10 --> E
 ```
-
-**Penjelasan alur:** Admin membuka menu Kelola Event dan memilih aksi tambah, ubah, atau hapus. Untuk tambah/ubah, sistem memvalidasi data lalu menyimpannya jika valid. Untuk hapus, sistem memeriksa apakah event sudah memiliki pesanan; jika ya, penghapusan ditolak, jika tidak, event dihapus. Sistem menampilkan notifikasi hasil proses.
-
-#### Anggota 3 – Pemesanan dan Pembayaran Tiket (Bagus Widagdo)
-
+ 
+#### Anggota 3 – Data Penumpang, Pemesanan, dan Pembayaran (Bagus Widagdo)
+ 
 ```mermaid
 flowchart TD
-    Start((Mulai)) --> A1
-    subgraph Pelanggan
-        A1[Pilih event] --> A2[Pilih kategori dan jumlah tiket]
-        A2 --> A3[Tekan tombol Pesan]
-        P1[Pilih metode pembayaran] --> P2[Lakukan pembayaran]
+    S([Mulai])
+    subgraph PEL["Pelanggan"]
+        A1["Isi data penumpang"]
+        A2["Klik Pesan"]
+        A3["Periksa ringkasan dan total biaya"]
+        A4["Klik Bayar (simulasi)"]
     end
-    subgraph Sistem
-        A3 --> S1[Cek ketersediaan kuota]
-        S1 --> D1{Kuota cukup?}
-        D1 -- Tidak --> S2[Tampilkan pesan tiket tidak tersedia]
-        S2 --> A2
-        D1 -- Ya --> S3[Buat pesanan status Menunggu Pembayaran]
-        S3 --> P1
-        P2 --> S4[Verifikasi pembayaran ke payment gateway]
-        S4 --> D2{Pembayaran berhasil?}
-        D2 -- Tidak --> S5[Ubah status Gagal dan kembalikan kuota]
-        D2 -- Ya --> S6[Ubah status Lunas dan terbitkan e-tiket]
+    subgraph SIS["Sistem"]
+        B1{"Data penumpang valid?"}
+        B2["Tampilkan pesan kesalahan"]
+        B3["Simpan penumpang, buat pesanan, hitung total"]
+        B4["Tampilkan ringkasan pesanan"]
+        B5["Proses pembayaran simulasi"]
+        B6{"Pembayaran berhasil?"}
+        B7["Simpan status Berhasil dan tampilkan konfirmasi"]
+        B8["Simpan status Gagal dan tawarkan ulangi"]
     end
-    S5 --> M1{ }
-    S6 --> M1
-    M1 --> End(((Selesai)))
+    E([Selesai])
+    S --> A1 --> A2 --> B1
+    B1 -->|Tidak| B2 --> A1
+    B1 -->|Ya| B3 --> B4 --> A3 --> A4 --> B5 --> B6
+    B6 -->|Ya| B7 --> E
+    B6 -->|Tidak| B8 --> A4
 ```
-
-**Penjelasan alur:** Pelanggan memilih event, kategori, dan jumlah tiket. Sistem memeriksa kuota; jika tidak cukup, pelanggan diminta memilih ulang. Jika cukup, pesanan dibuat dan pelanggan memilih metode pembayaran. Sistem memverifikasi pembayaran melalui payment gateway. Jika berhasil, e-tiket diterbitkan; jika gagal, status diubah menjadi gagal dan kuota dikembalikan.
-
-#### Anggota 4 – Laporan Penjualan (Zaki Rahul Fawas)
-
+ 
+#### Anggota 4 – E-Tiket dan Riwayat Pemesanan (Zaki Rahul Fawas)
+ 
 ```mermaid
 flowchart TD
-    Start((Mulai)) --> A1
-    subgraph Admin
-        A1[Buka menu Laporan Penjualan] --> A2[Pilih periode dan event]
-        A2 --> A3[Tekan tombol Tampilkan]
-        A6{Ekspor laporan?}
+    S([Mulai: pembayaran berhasil])
+    subgraph SIS["Sistem"]
+        B1["Terbitkan e-tiket: kode booking dan kode tiket"]
+        B2["Ubah status kursi menjadi terisi"]
+        B3["Tampilkan e-tiket"]
+        B4["Ambil daftar pemesanan pelanggan"]
+        B5{"Ada pemesanan?"}
+        B6["Tampilkan pesan belum ada pemesanan"]
+        B7["Tampilkan daftar riwayat"]
+        B8{"Pembayaran berhasil?"}
+        B9["Tampilkan detail tanpa e-tiket"]
+        B10["Tampilkan detail dan e-tiket"]
     end
-    subgraph Sistem
-        A3 --> S1[Validasi periode]
-        S1 --> D1{Periode valid?}
-        D1 -- Tidak --> S2[Tampilkan pesan periode tidak valid]
-        S2 --> A2
-        D1 -- Ya --> S3[Ambil data pesanan lunas dari database]
-        S3 --> D2{Data ditemukan?}
-        D2 -- Tidak --> S4[Tampilkan pesan data kosong]
-        D2 -- Ya --> S5[Hitung total penjualan dan tampilkan laporan]
-        S5 --> A6
-        A6 -- Ya --> S6[Buat file PDF atau Excel]
-        A6 -- Tidak --> M1{ }
-        S6 --> M1
-        S4 --> M1
+    subgraph PEL["Pelanggan"]
+        A1["Buka menu Riwayat Pemesanan"]
+        A2["Pilih salah satu pemesanan"]
+        A3["Lihat atau unduh e-tiket"]
     end
-    M1 --> End(((Selesai)))
+    E([Selesai])
+    S --> B1 --> B2 --> B3 --> A1 --> B4 --> B5
+    B5 -->|Tidak| B6 --> E
+    B5 -->|Ya| B7 --> A2 --> B8
+    B8 -->|Tidak| B9 --> E
+    B8 -->|Ya| B10 --> A3 --> E
 ```
-
-**Penjelasan alur:** Admin memilih periode dan event lalu menampilkan laporan. Sistem memvalidasi periode, mengambil data pesanan berstatus lunas, menghitung total penjualan, dan menampilkannya. Jika admin memilih ekspor, sistem membuat file laporan untuk diunduh.
-
-### d. Sequence Diagram
-
-Setiap anggota membuat minimal 1 diagram untuk fitur masing-masing.
-
-#### Anggota 1 – Login Pengguna
-
+ 
+### Sequence Diagram Setiap Anggota
+ 
+#### Anggota 1 – Registrasi, Login, dan Logout
+ 
 ```mermaid
 sequenceDiagram
-    actor User as Pengguna
-    participant UI as LoginPage
-    participant Ctrl as AuthController
+    actor P as Pelanggan
+    participant UI as Halaman Auth
+    participant C as AuthController
     participant DB as Database
-
-    User->>UI: isiForm(email, password)
-    activate UI
-    UI->>Ctrl: login(email, password)
-    activate Ctrl
-    Ctrl->>DB: cariUser(email)
-    activate DB
-    DB-->>Ctrl: dataUser
-    deactivate DB
-    alt kredensial valid
-        Ctrl->>Ctrl: verifikasiPassword()
-        Ctrl-->>UI: loginBerhasil(peran)
-        UI-->>User: arahkan ke beranda sesuai peran
-    else kredensial tidak valid
-        Ctrl-->>UI: loginGagal()
-        UI-->>User: tampilkan pesan kesalahan
+    P->>UI: Isi data registrasi
+    UI->>+C: registrasi(nama, email, sandi)
+    C->>+DB: cekEmail(email)
+    DB-->>-C: hasil pengecekan
+    alt data valid dan email belum terdaftar
+        C->>+DB: simpanAkun(data, hash sandi)
+        DB-->>-C: akun tersimpan
+        C-->>UI: registrasi berhasil
+    else data tidak valid atau email sudah ada
+        C-->>UI: pesan kesalahan
     end
-    deactivate Ctrl
-    deactivate UI
+    deactivate C
+    UI-->>P: Tampilkan hasil registrasi
+    P->>UI: Isi email dan sandi
+    UI->>+C: login(email, sandi)
+    C->>+DB: cariUser(email)
+    DB-->>-C: data user
+    alt kredensial benar
+        C->>C: verifikasiHash()
+        C-->>UI: sesi dan role
+        UI-->>P: Dashboard sesuai role
+    else kredensial salah
+        C-->>UI: login gagal
+        UI-->>P: Pesan login gagal
+    end
+    deactivate C
+    P->>UI: Klik Logout
+    UI->>+C: logout()
+    C-->>-UI: sesi dihapus
+    UI-->>P: Halaman login
 ```
-
-**Penjelasan interaksi:** Pengguna mengisi form pada LoginPage, yang meneruskan data ke AuthController. Controller meminta data pengguna ke database, memverifikasi kata sandi, lalu mengembalikan hasil berhasil atau gagal ke antarmuka.
-
-#### Anggota 2 – Pengelolaan Event dan Tiket
-
+ 
+#### Anggota 2 – Pencarian Perjalanan dan Pemilihan Kursi
+ 
 ```mermaid
 sequenceDiagram
-    actor Admin
-    participant UI as KelolaEventPage
-    participant Ctrl as EventController
+    actor P as Pelanggan
+    participant UI as Halaman Pencarian
+    participant C as PerjalananController
     participant DB as Database
-
-    Admin->>UI: isiFormEvent(data)
-    activate UI
-    UI->>Ctrl: tambahEvent(data)
-    activate Ctrl
-    Ctrl->>Ctrl: validasiData(data)
-    alt data valid
-        Ctrl->>DB: simpanEvent(data)
-        activate DB
-        DB-->>Ctrl: sukses
-        deactivate DB
-        opt ada kategori tiket
-            Ctrl->>DB: simpanKategoriTiket(kategori)
-            DB-->>Ctrl: sukses
+    P->>UI: Isi kota asal, tujuan, tanggal
+    UI->>+C: cariPerjalanan(asal, tujuan, tanggal)
+    C->>+DB: queryJadwal(kriteria)
+    DB-->>-C: daftar jadwal
+    alt perjalanan ditemukan
+        C-->>UI: daftar bus, jadwal, harga, sisa kursi
+        UI-->>P: Tampilkan daftar perjalanan
+    else tidak ditemukan
+        C-->>UI: perjalanan tidak ditemukan
+        UI-->>P: Tampilkan pesan
+    end
+    deactivate C
+    P->>UI: Pilih perjalanan
+    UI->>+C: ambilDenahKursi(idJadwal)
+    C->>+DB: queryKursi(idJadwal)
+    DB-->>-C: status kursi
+    C-->>-UI: denah kursi
+    UI-->>P: Tampilkan denah kursi
+    loop untuk setiap kursi yang dipilih
+        P->>UI: Pilih kursi
+        UI->>+C: pilihKursi(idKursi)
+        C->>+DB: cekStatus(idKursi)
+        DB-->>-C: status
+        alt kursi tersedia
+            C-->>UI: kursi terpilih
+        else kursi sudah terisi
+            C-->>UI: pesan kursi sudah terisi
         end
-        Ctrl-->>UI: berhasil
-        UI-->>Admin: tampilkan notifikasi berhasil
-    else data tidak valid
-        Ctrl-->>UI: error(pesan)
-        UI-->>Admin: tampilkan pesan kesalahan
+        deactivate C
     end
-    deactivate Ctrl
-    deactivate UI
 ```
-
-**Penjelasan interaksi:** Admin mengirim data event melalui halaman kelola event. EventController memvalidasi data; bila valid, event dan kategori tiketnya (jika ada) disimpan ke database, lalu notifikasi ditampilkan. Bila tidak valid, pesan kesalahan ditampilkan.
-
-#### Anggota 3 – Pemesanan dan Pembayaran Tiket
-
+ 
+#### Anggota 3 – Data Penumpang, Pemesanan, dan Pembayaran
+ 
 ```mermaid
 sequenceDiagram
-    actor Pelanggan
-    participant UI as PemesananPage
-    participant Ctrl as PesananController
+    actor P as Pelanggan
+    participant UI as Halaman Pemesanan
+    participant C as PemesananController
     participant DB as Database
-    participant PG as PaymentGateway
-
-    Pelanggan->>UI: pilihTiket(kategori, jumlah)
-    activate UI
-    UI->>Ctrl: buatPesanan(kategori, jumlah)
-    activate Ctrl
-    Ctrl->>DB: cekKuota(kategori)
-    DB-->>Ctrl: sisaKuota
-    alt kuota cukup
-        Ctrl->>DB: simpanPesanan(status=Menunggu)
-        DB-->>Ctrl: idPesanan
-        Ctrl-->>UI: tampilkan halaman pembayaran
-        Pelanggan->>UI: pilihMetodeBayar()
-        UI->>Ctrl: prosesPembayaran(idPesanan, metode)
-        Ctrl->>PG: requestPembayaran(total)
-        activate PG
-        PG-->>Ctrl: hasilPembayaran
-        deactivate PG
-        alt pembayaran berhasil
-            Ctrl->>DB: ubahStatus(Lunas)
-            Ctrl->>DB: simpanTiket(kodeTiket)
-            Ctrl-->>UI: tampilkan e-tiket
-        else pembayaran gagal
-            Ctrl->>DB: ubahStatus(Gagal), kembalikanKuota()
-            Ctrl-->>UI: tampilkan pesan gagal
-        end
-    else kuota habis
-        Ctrl-->>UI: tiket tidak tersedia
+    P->>UI: Isi data penumpang
+    UI->>+C: buatPemesanan(data, jadwal, kursi)
+    alt data tidak valid
+        C-->>UI: pesan kesalahan
+        UI-->>P: Tampilkan kesalahan
+    else data valid
+        C->>+DB: simpanPenumpang dan pemesanan
+        DB-->>-C: idPemesanan
+        C->>C: hitungTotal()
+        C-->>UI: ringkasan pesanan
+        UI-->>P: Tampilkan ringkasan dan total
     end
-    UI-->>Pelanggan: tampilkan hasil
-    deactivate Ctrl
-    deactivate UI
+    deactivate C
+    P->>UI: Klik Bayar
+    UI->>+C: prosesPembayaran(idPemesanan)
+    C->>C: prosesSimulasi()
+    alt pembayaran berhasil
+        C->>+DB: simpanPembayaran(Berhasil)
+        DB-->>-C: tersimpan
+        C-->>UI: pembayaran berhasil
+        UI-->>P: Konfirmasi pembayaran
+    else pembayaran gagal
+        C->>+DB: simpanPembayaran(Gagal)
+        DB-->>-C: tersimpan
+        C-->>UI: pembayaran gagal
+        UI-->>P: Pesan gagal dan opsi ulangi
+    end
+    deactivate C
 ```
-
-**Penjelasan interaksi:** Pelanggan memilih tiket, lalu controller memeriksa kuota ke database. Jika cukup, pesanan dibuat dan pembayaran diproses lewat payment gateway. Hasil pembayaran menentukan apakah status menjadi lunas (e-tiket terbit) atau gagal (kuota dikembalikan).
-
-#### Anggota 4 – Laporan Penjualan
-
+ 
+#### Anggota 4 – E-Tiket dan Riwayat Pemesanan
+ 
 ```mermaid
 sequenceDiagram
-    actor Admin
-    participant UI as LaporanPage
-    participant Ctrl as LaporanController
+    actor P as Pelanggan
+    participant UI as Halaman E-Tiket
+    participant C as TiketController
     participant DB as Database
-
-    Admin->>UI: pilihPeriode(awal, akhir, event)
-    activate UI
-    UI->>Ctrl: generateLaporan(awal, akhir, event)
-    activate Ctrl
-    Ctrl->>Ctrl: validasiPeriode()
-    alt periode valid
-        Ctrl->>DB: ambilPesananLunas(awal, akhir, event)
-        activate DB
-        DB-->>Ctrl: daftarPesanan
-        deactivate DB
-        Ctrl->>Ctrl: hitungTotalPenjualan()
-        Ctrl-->>UI: dataLaporan
-        UI-->>Admin: tampilkan laporan
-        opt admin memilih ekspor
-            Admin->>UI: ekspor(format)
-            UI->>Ctrl: eksporLaporan(format)
-            Ctrl-->>UI: fileLaporan
-            UI-->>Admin: unduh file
+    UI->>+C: terbitkanTiket(idPemesanan)
+    C->>+DB: simpanTiket(kodeBooking, kodeTiket)
+    DB-->>-C: tiket tersimpan
+    C->>+DB: ubahStatusKursi(terisi)
+    DB-->>-C: ok
+    C-->>-UI: data e-tiket
+    UI-->>P: Tampilkan e-tiket
+    P->>UI: Buka Riwayat Pemesanan
+    UI->>+C: ambilRiwayat(idPelanggan)
+    C->>+DB: queryPemesanan(idPelanggan)
+    DB-->>-C: daftar pemesanan
+    alt ada pemesanan
+        C-->>UI: daftar riwayat
+        UI-->>P: Tampilkan riwayat
+        opt pembayaran berhasil
+            P->>UI: Lihat atau unduh e-tiket
+            UI-->>P: Tampilkan e-tiket
         end
-    else periode tidak valid
-        Ctrl-->>UI: error(pesan)
-        UI-->>Admin: tampilkan pesan kesalahan
+    else belum ada pemesanan
+        C-->>UI: daftar kosong
+        UI-->>P: Belum ada pemesanan
     end
-    deactivate Ctrl
-    deactivate UI
+    deactivate C
 ```
-
-**Penjelasan interaksi:** Admin memilih periode dan event pada LaporanPage. LaporanController memvalidasi periode, mengambil pesanan lunas dari database, menghitung total, lalu menampilkan laporan. Jika diminta, laporan diekspor ke file.
-
+ 
+> Pengelolaan admin (UC-13 sampai UC-16) tetap diimplementasikan Zaki sebagai fitur tambahan; diagram anggota 4 berfokus pada e-tiket dan riwayat.
+ 
 ---
-
-## 3. Pembagian Tugas
-
-| Anggota | Fitur | Activity Diagram | Sequence Diagram |
-|---------|-------|:----------------:|:----------------:|
-| Mohammad Amartana Nibras | Registrasi dan Login Pengguna | 1 | 1 |
-| Abhirama Randhu Pattra | Pengelolaan Event dan Tiket | 1 | 1 |
-| Bagus Widagdo | Pemesanan dan Pembayaran Tiket | 1 | 1 |
-| Zaki Rahul Fawas | Laporan Penjualan Tiket | 1 | 1 |
-
-Diagram gabungan (Use Case dan Class Diagram) dikerjakan bersama oleh seluruh anggota.
-
-## 4. Struktur Repository
-
+ 
+## 🗂️ Struktur Repositori
+ 
 ```
 .
 ├── README.md
 ├── docs/
-│   ├── analisis-kebutuhan.md
-│   └── diagram/
-│       ├── use-case.png
-│       ├── class-diagram.png
-│       ├── activity-login.png
-│       ├── activity-event.png
-│       ├── activity-pemesanan.png
-│       ├── activity-laporan.png
-│       ├── sequence-login.png
-│       ├── sequence-event.png
-│       ├── sequence-pemesanan.png
-│       └── sequence-laporan.png
-└── src/            (implementasi, jika ada)
+│   ├── Laporan_Tugas_Besar_ADPL.pdf
+│   └── slide_presentasi.pdf
+├── diagram/
+│   ├── Diagram_ADPL_Pemesanan_Tiket_Online_1.drawio
+│   └── Diagram_ADPL_Pemesanan_Tiket_Online_Rapi_1.drawio
+├── prototype/            # prototype / source code aplikasi
+└── screenshot/           # bukti implementasi tiap anggota
 ```
+ 
+## ▶️ Cara Menjalankan Prototype
+ 
+```bash
+# Isi sesuai teknologi yang dipakai (HTML/JS, Flutter, React, dll.)
+```
+ 
+Tautan prototype: _[isi tautan Figma / aplikasi]_
+ 
+---
+ 
+## 📋 Status Pengerjaan
+ 
+| Komponen | Status |
+|----------|:------:|
+| Identifikasi permasalahan dan kebutuhan pengguna | ✅ Selesai |
+| Analisis kebutuhan (BAB II) | ✅ Draft selesai |
+| Use Case Diagram | ✅ Selesai |
+| Class Diagram | ✅ Selesai |
+| Deskripsi Use Case | ✅ Selesai |
+| Activity Diagram (4 anggota) | ✅ Draft selesai (Mermaid) |
+| Sequence Diagram (4 anggota) | ✅ Draft selesai (Mermaid) |
+| Prototype aplikasi | ⬜ Belum |
+| Implementasi FR per anggota | ⬜ Belum |
+| Screenshot dokumentasi | ⬜ Belum |
+| Laporan akhir (PDF) dan slide | ⬜ Belum |
+ 
+---
+ 
+## 📄 Ketentuan Tugas (Ringkas)
+ 
+- Setiap anggota membuat minimal 1 Activity Diagram dan 1 Sequence Diagram.
+- Setiap anggota mengimplementasikan minimal 1 kebutuhan fungsional dan mampu menjelaskannya saat presentasi.
+- Prototype minimal 5 halaman dengan navigasi dan alur penggunaan dari awal sampai selesai.
+- Luaran: laporan PDF, file diagram UML, prototype, source code, screenshot, dan slide presentasi.
+ 

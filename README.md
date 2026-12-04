@@ -534,7 +534,7 @@ Tautan prototype: _[isi tautan Figma / aplikasi]_
 | Komponen | Status |
 |----------|:------:|
 | Identifikasi permasalahan dan kebutuhan pengguna | ✅ Selesai |
-| Analisis kebutuhan (BAB II) | ✅ Draft selesai |
+| Analisis kebutuhan | ✅ Draft selesai |
 | Use Case Diagram | ✅ Selesai |
 | Class Diagram | ✅ Selesai |
 | Deskripsi Use Case | ✅ Selesai |

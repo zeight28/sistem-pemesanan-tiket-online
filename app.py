@@ -1,0 +1,21 @@
+import streamlit as st
+from database.db import create_tables
+from controllers.auth_controller import inisialisasi_session, logout
+from views.auth_view import tampilkan_auth
+from views.admin_view import tampilkan_admin
+from views.pelanggan_view import tampilkan_pelanggan
+
+st.set_page_config(page_title="Sistem Pemesanan Tiket Pesawat", page_icon="✈️", layout="wide")
+create_tables()
+inisialisasi_session()
+
+if not st.session_state.login:
+    tampilkan_auth()
+else:
+    if st.session_state.role == "Admin":
+        tampilkan_admin()
+    elif st.session_state.role == "Pelanggan":
+        tampilkan_pelanggan()
+    st.sidebar.divider()
+    if st.sidebar.button("Logout"):
+        logout()

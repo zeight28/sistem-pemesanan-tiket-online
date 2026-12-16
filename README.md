@@ -1,10 +1,8 @@
 # ✈️ Sistem Pemesanan Tiket Pesawat
 
-Aplikasi pemesanan tiket **pesawat** berbasis Python dan Streamlit. Sistem ini menyediakan proses registrasi dan login pelanggan, pencarian penerbangan, pemilihan kelas kabin dan kursi, pemesanan tiket, simulasi pembayaran, hingga penerbitan e-tiket. Admin dapat mengelola data pesawat, rute, jadwal penerbangan, pelanggan, dan pemesanan.
+Aplikasi pemesanan tiket **pesawat** berbasis **HTML, CSS, dan JavaScript** (tanpa backend dan tanpa framework). Sistem ini menyediakan registrasi dan login pelanggan, pencarian penerbangan, pemilihan kelas kabin dan kursi (peta kursi interaktif), pemesanan tiket, simulasi pembayaran, hingga penerbitan e-tiket. Admin dapat mengelola data pesawat, rute, jadwal penerbangan, pelanggan, dan pemesanan.
 
-Aplikasi dapat diakses secara online melalui Streamlit Community Cloud:
-
-**Tautan aplikasi:** https://sistem-pemesanan-online-tiket-pesawat.streamlit.app/
+Data disimpan di **localStorage** browser, sehingga aplikasi cukup dibuka dari `index.html` atau dihosting sebagai situs statis (misalnya GitHub Pages).
 
 ---
 
@@ -61,7 +59,7 @@ Sistem ini dibuat sebagai aplikasi prototype untuk mengintegrasikan proses penca
 | NFR-03 | Kemudahan penggunaan | Antarmuka menggunakan bahasa Indonesia dan navigasi berdasarkan peran pengguna |
 | NFR-04 | Keandalan data | Kursi yang telah dipesan tidak ditampilkan sebagai kursi tersedia pada jadwal, tanggal, dan kelas yang sama |
 | NFR-05 | Kompatibilitas | Aplikasi berbasis web dan dapat diakses melalui browser |
-| NFR-06 | Ketersediaan | Aplikasi dapat diakses melalui Streamlit Community Cloud selama layanan tersedia |
+| NFR-06 | Ketersediaan | Aplikasi statis dapat dihosting di layanan hosting statis seperti GitHub Pages |
 
 ---
 
@@ -74,13 +72,13 @@ Sistem ini dibuat sebagai aplikasi prototype untuk mengintegrasikan proses penca
 - E-tiket ditampilkan setelah status pemesanan berubah menjadi Dibayar.
 - Jadwal yang dikelola admin berisi pesawat, rute, dan waktu penerbangan. Tanggal keberangkatan dipilih pelanggan saat mencari atau memesan tiket.
 - Harga Ekonomi dan Bisnis diatur secara terpisah pada setiap rute, bukan dihitung menggunakan pengali otomatis.
-- Database menggunakan SQLite. Pada deployment Streamlit Community Cloud, file database lokal tidak dijamin bertahan jika lingkungan aplikasi di-reset atau dibuat ulang.
+- Data disimpan di localStorage browser: data bersifat per-browser/per-perangkat, tidak dibagikan antarpengguna, dan hilang jika data situs browser dihapus. Karena tanpa server, aplikasi ini ditujukan sebagai prototype/demonstrasi, bukan sistem produksi.
 
 ---
 
 ## 🧩 Konsep Kelas dan Relasi
 
-Aplikasi menerapkan pemrograman berorientasi objek dengan model utama berikut:
+Aplikasi menerapkan pemrograman berorientasi objek (class JavaScript) dengan model utama berikut:
 
 | Class | Tanggung Jawab |
 |-------|----------------|
@@ -182,14 +180,16 @@ classDiagram
 
 ## 🏗️ Arsitektur Aplikasi
 
-Struktur aplikasi mengikuti pola **Model-View-Controller (MVC)**:
+Kode dipisahkan mengikuti pola **Model-View-Controller (MVC)** versi sederhana:
 
-| Bagian | Fungsi |
-|--------|--------|
-| **Models** | Mendefinisikan class, atribut, relasi database, dan perilaku objek |
-| **Views** | Menampilkan halaman autentikasi, dashboard admin, dan halaman pelanggan menggunakan Streamlit |
-| **Controllers** | Menangani proses autentikasi, registrasi, logout, dan pemuatan data sesi |
-| **Database** | Mengatur koneksi SQLite, session SQLAlchemy, pembuatan tabel, dan generator kode otomatis |
+| Bagian | File | Fungsi |
+|--------|------|--------|
+| **Models** | `js/models.js` | Class `Pelanggan`, `Pesawat`, `KelasKabin` (+ turunan), `Rute`, `JadwalPenerbangan`, `PemesananTiket`, exception, dan `Repo` (akses data berbasis objek) |
+| **Database** | `js/db.js` | Penyimpanan JSON di localStorage dan generator kode otomatis (`PSW-0001`, dst.) |
+| **Controllers** | `js/auth.js`, `js/app.js` | Login, registrasi, logout, sesi, hash kata sandi, routing, dan penanganan event |
+| **Views** | `js/view-auth.js`, `js/view-admin.js`, `js/view-pelanggan.js`, `js/ui.js`, `css/style.css` | Tampilan halaman autentikasi, admin, pelanggan, serta helper tampilan |
+
+Seluruh teks dari pengguna di-escape otomatis oleh template `h` pada `js/ui.js` untuk mencegah XSS.
 
 ---
 
@@ -197,29 +197,20 @@ Struktur aplikasi mengikuti pola **Model-View-Controller (MVC)**:
 
 ```text
 .
-├── app.py
-├── controllers/
-│   └── auth_controller.py
-├── database/
-│   ├── db.py
-│   └── kode_generator.py
-├── models/
-│   ├── __init__.py
-│   ├── pelanggan.py
-│   ├── pesawat.py
-│   ├── kelas_kabin.py
-│   ├── rute.py
-│   ├── jadwal.py
-│   └── pemesanan_tiket.py
-├── views/
-│   ├── auth_view.py
-│   ├── admin_view.py
-│   └── pelanggan_view.py
-├── exceptions/
-│   └── exceptions.py
-├── .streamlit/
-│   └── config.toml
-├── requirements.txt
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── db.js
+│   ├── models.js
+│   ├── ui.js
+│   ├── auth.js
+│   ├── app.js
+│   ├── view-auth.js
+│   ├── view-admin.js
+│   └── view-pelanggan.js
+├── tests/
+│   └── models.test.js
 └── README.md
 ```
 
@@ -227,12 +218,12 @@ Struktur aplikasi mengikuti pola **Model-View-Controller (MVC)**:
 
 ## ⚙️ Teknologi yang Digunakan
 
-- **Python** – bahasa pemrograman utama.
-- **Streamlit** – framework antarmuka aplikasi web.
-- **SQLAlchemy** – ORM untuk pengelolaan database.
-- **SQLite** – sistem manajemen basis data.
+- **HTML5** – struktur halaman.
+- **CSS3** – tampilan responsif (mendukung mode gelap).
+- **JavaScript (vanilla)** – logika aplikasi dan OOP berbasis class.
+- **localStorage** – penyimpanan data di browser.
+- **Web Crypto API** – hash kata sandi PBKDF2-SHA256.
 - **Git dan GitHub** – pengelolaan versi dan repositori kode.
-- **Streamlit Community Cloud** – layanan deployment aplikasi.
 
 ---
 
@@ -245,37 +236,22 @@ git clone https://github.com/zeight28/sistem-pemesanan-tiket-online.git
 cd sistem-pemesanan-tiket-online
 ```
 
-### 2. Buat virtual environment
+### 2. Buka aplikasi
+
+Cara paling mudah: buka file `index.html` di browser.
+
+Atau jalankan server lokal:
 
 ```bash
-python -m venv venv
+python -m http.server 8000
+# lalu buka http://localhost:8000
 ```
 
-### 3. Aktifkan virtual environment
-
-**Windows PowerShell:**
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt:**
-```cmd
-venv\Scripts\activate.bat
-```
-
-### 4. Instal dependensi
+### 3. (Opsional) Jalankan tes unit
 
 ```bash
-pip install -r requirements.txt
+node tests/models.test.js
 ```
-
-### 5. Jalankan aplikasi
-
-```bash
-streamlit run app.py
-```
-
-Database SQLite dan tabel akan diperiksa/dibuat otomatis saat aplikasi dijalankan.
 
 ---
 
@@ -288,17 +264,15 @@ Database SQLite dan tabel akan diperiksa/dibuat otomatis saat aplikasi dijalanka
 **Pelanggan**
 - Buat akun melalui tab Registrasi pada halaman login.
 
-> Akun admin di atas merupakan kredensial bawaan untuk demonstrasi aplikasi. Jangan gunakan konfigurasi kredensial bawaan untuk aplikasi produksi.
+Setelah login sebagai admin, tombol **Muat data contoh** di dashboard mengisi pesawat, rute, dan jadwal untuk mencoba aplikasi.
+
+> Akun admin di atas merupakan kredensial bawaan untuk demonstrasi. Karena seluruh kode berjalan di browser, kredensial ini terlihat di kode sumber dan tidak aman untuk produksi.
 
 ---
 
 ## 🌐 Deployment
 
-Aplikasi telah dipublikasikan melalui Streamlit Community Cloud:
-
-**URL:** https://sistem-pemesanan-online-tiket-pesawat.streamlit.app/
-
-Setiap perubahan yang di-push ke branch `main` pada GitHub dapat memicu proses deployment ulang.
+Karena aplikasi statis, cukup aktifkan **GitHub Pages** pada repositori (Settings → Pages → Deploy from branch → `main` / root).
 
 ---
 
@@ -316,7 +290,6 @@ Setiap perubahan yang di-push ke branch `main` pada GitHub dapat memicu proses d
 | Simulasi pembayaran | ✅ Tersedia |
 | E-tiket dan riwayat pemesanan | ✅ Tersedia |
 | Dashboard dan pemantauan admin | ✅ Tersedia |
-| Deployment aplikasi online | ✅ Tersedia |
 
 ---
 
@@ -326,4 +299,4 @@ Setiap perubahan yang di-push ke branch `main` pada GitHub dapat memicu proses d
 - Harga tiket kelas Ekonomi dan Bisnis disimpan terpisah pada data rute.
 - Ketersediaan kursi dihitung berdasarkan jadwal penerbangan, tanggal keberangkatan, dan kelas kabin.
 - Pembayaran hanya simulasi dan tidak memproses transaksi keuangan sungguhan.
-- SQLite digunakan untuk kebutuhan prototype dan demonstrasi. Penyimpanan lokal pada Streamlit Community Cloud tidak menjamin persistensi data apabila lingkungan aplikasi dibuat ulang.
+- Riwayat pemesanan menyimpan snapshot data penerbangan sehingga tetap terbaca walau jadwal dihapus admin.

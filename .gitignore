@@ -1,5 +1,2 @@
-venv/
-__pycache__/
-*.py[cod]
-pesawat.db
-.streamlit/secrets.toml
+node_modules/
+.DS_Store

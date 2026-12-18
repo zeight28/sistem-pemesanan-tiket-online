@@ -1,202 +1,134 @@
 # ✈️ Sistem Pemesanan Tiket Pesawat
 
-Aplikasi pemesanan tiket **pesawat** berbasis **HTML, CSS, dan JavaScript** (tanpa backend dan tanpa framework). Sistem ini menyediakan registrasi dan login pelanggan, pencarian penerbangan, pemilihan kelas kabin dan kursi (peta kursi interaktif), pemesanan tiket, simulasi pembayaran, hingga penerbitan e-tiket. Admin dapat mengelola data pesawat, rute, jadwal penerbangan, pelanggan, dan pemesanan.
+Aplikasi web untuk simulasi pemesanan tiket pesawat yang dibuat menggunakan **HTML, CSS, dan JavaScript murni (Vanilla JavaScript)**. Aplikasi menyediakan dua jenis pengguna, yaitu **Pelanggan** dan **Admin**.
 
-Data disimpan di **localStorage** browser, sehingga aplikasi cukup dibuka dari `index.html` atau dihosting sebagai situs statis [pesan tiket pesawawt](https://zeight28.github.io/sistem-pemesanan-tiket-online/).
-
----
-
-## 📌 Latar Belakang
-
-Pemesanan tiket pesawat membutuhkan informasi penerbangan, bandara, jadwal, harga, kelas kabin, dan ketersediaan kursi yang mudah diakses. Jika proses tersebut dilakukan secara terpisah atau manual, pelanggan dapat mengalami kesulitan saat mencari penerbangan dan melakukan pemesanan. Admin juga membutuhkan pengelolaan data penerbangan dan transaksi yang terstruktur.
-
-Sistem ini dibuat sebagai aplikasi prototype untuk mengintegrasikan proses pencarian penerbangan hingga pemesanan tiket dalam satu aplikasi.
-
-**Permasalahan yang ditangani**
-1. Informasi rute dan jadwal penerbangan perlu disajikan secara terpusat.
-2. Pelanggan membutuhkan informasi harga untuk kelas Ekonomi dan Bisnis.
-3. Ketersediaan kursi perlu dibedakan berdasarkan jadwal, tanggal keberangkatan, dan kelas kabin.
-4. Data pelanggan dan pemesanan perlu disimpan secara terstruktur.
-5. Pelanggan membutuhkan riwayat pemesanan dan bukti tiket.
-6. Admin membutuhkan fasilitas untuk mengelola pesawat, rute, jadwal, pelanggan, dan pemesanan.
+🌐 **Demo aplikasi:** https://zeight28.github.io/sistem-pemesanan-tiket-online/  
+📦 **Repository:** https://github.com/zeight28/sistem-pemesanan-tiket-online
 
 ---
 
-## 🎭 Aktor
+## 📖 Tentang Proyek
 
-| Aktor | Peran |
-|-------|-------|
-| **Pelanggan** | Registrasi, login, mencari penerbangan, memilih kelas kabin dan kursi, membuat pemesanan, melakukan pembayaran simulasi, melihat e-tiket dan riwayat pemesanan |
-| **Admin** | Login, mengelola data pesawat, rute, jadwal penerbangan, melihat data pelanggan, serta memantau pemesanan |
+Proyek ini dibuat untuk menerapkan konsep **Pemrograman Berorientasi Objek (PBO)** dalam sebuah aplikasi pemesanan tiket pesawat berbasis web. Sistem menggabungkan proses pengelolaan data penerbangan oleh Admin dengan proses pencarian dan pemesanan tiket oleh Pelanggan.
 
----
+Fitur utama aplikasi meliputi:
+- Registrasi dan login Pelanggan.
+- Pencarian penerbangan berdasarkan kota asal, kota tujuan, dan tanggal keberangkatan.
+- Pemilihan kelas kabin Ekonomi atau Bisnis.
+- Pemilihan kursi berdasarkan ketersediaan.
+- Pembuatan pemesanan dan perhitungan total harga.
+- Simulasi pembayaran dan penerbitan e-tiket.
+- Pengelolaan data penerbangan melalui dashboard Admin.
 
-## ✅ Kebutuhan Fungsional
+## 👥 Anggota Kelompok
 
-| Kode | Kebutuhan | Aktor |
-|------|-----------|-------|
-| FR-01 | Registrasi akun pelanggan dengan nama, email, nomor HP, dan kata sandi | Pelanggan |
-| FR-02 | Login dan logout pelanggan maupun admin | Pelanggan, Admin |
-| FR-03 | Pencarian penerbangan berdasarkan kota/bandara asal, kota/bandara tujuan, dan tanggal keberangkatan | Pelanggan |
-| FR-04 | Menampilkan informasi penerbangan, maskapai, pesawat, waktu, rute, dan harga | Pelanggan |
-| FR-05 | Memilih kelas kabin Ekonomi atau Bisnis | Pelanggan |
-| FR-06 | Menampilkan dan memilih kursi yang tersedia | Pelanggan |
-| FR-07 | Membuat pemesanan dan menghitung total harga tiket | Pelanggan |
-| FR-08 | Melakukan simulasi pembayaran dan menyimpan metode serta status pembayaran | Pelanggan |
-| FR-09 | Menampilkan e-tiket setelah pembayaran berhasil | Pelanggan |
-| FR-10 | Melihat riwayat dan detail pemesanan serta membatalkan pemesanan | Pelanggan |
-| FR-11 | Menambah dan menghapus data pesawat | Admin |
-| FR-12 | Menambah dan menghapus data rute beserta harga kelas Ekonomi dan Bisnis | Admin |
-| FR-13 | Menambah dan menghapus jadwal penerbangan | Admin |
-| FR-14 | Melihat data pelanggan dan seluruh pemesanan | Admin |
+| No. | Nama | NIM |
+|---|---|---|
+| 1 | Mohammad Amartana Nibras | 60225147 |
+| 2 | Abhirama Randhu Pattra | 60225129 |
+| 3 | Bagus Widagdo | 60225119 |
+| 4 | Zaki Rahul Fawas | 60225135 |
 
-## 🛡️ Kebutuhan Non-Fungsional
+## 🎭 Aktor dan Hak Akses
 
-| Kode | Aspek | Kebutuhan |
-|------|-------|-----------|
-| NFR-01 | Keamanan | Kata sandi pelanggan disimpan dalam bentuk hash; akses fitur dibedakan berdasarkan peran |
-| NFR-02 | Kinerja | Aplikasi menyediakan proses pencarian dan pemuatan data dalam waktu wajar |
-| NFR-03 | Kemudahan penggunaan | Antarmuka menggunakan bahasa Indonesia dan navigasi berdasarkan peran pengguna |
-| NFR-04 | Keandalan data | Kursi yang telah dipesan tidak ditampilkan sebagai kursi tersedia pada jadwal, tanggal, dan kelas yang sama |
-| NFR-05 | Kompatibilitas | Aplikasi berbasis web dan dapat diakses melalui browser |
-| NFR-06 | Ketersediaan | Aplikasi statis dapat dihosting di layanan hosting statis seperti GitHub Pages |
+| Aktor | Hak akses |
+|---|---|
+| **Pelanggan** | Registrasi, login, mencari penerbangan, memilih jadwal dan kursi, membuat pemesanan, melakukan pembayaran simulasi, melihat e-tiket, melihat riwayat, dan membatalkan pemesanan. |
+| **Admin** | Login, melihat ringkasan data, mengelola pesawat, mengelola rute dan harga, mengelola jadwal penerbangan, melihat data pelanggan, serta memantau pemesanan. |
 
----
+## ⚙️ Fitur Aplikasi
 
-## 🚧 Batasan Sistem
+### Pelanggan
+1. **Registrasi akun** menggunakan nama, email, nomor HP, dan kata sandi.
+2. **Login** menggunakan nama atau email dan kata sandi.
+3. **Pencarian penerbangan** berdasarkan kota asal, kota tujuan, dan tanggal keberangkatan.
+4. **Informasi penerbangan** yang menampilkan rute, bandara, maskapai, pesawat, waktu, dan harga.
+5. **Pemilihan kelas kabin**, yaitu Ekonomi dan Bisnis.
+6. **Pemilihan kursi interaktif** sesuai kapasitas pesawat dan ketersediaan kursi.
+7. **Pemesanan tiket** dengan perhitungan total harga berdasarkan kelas dan jumlah kursi.
+8. **Pembayaran simulasi** menggunakan metode pembayaran yang tersedia di aplikasi.
+9. **E-tiket** yang ditampilkan setelah pembayaran berhasil.
+10. **Riwayat pemesanan** untuk melihat detail, status, dan melakukan pembatalan.
 
-- Sistem berfokus pada pemesanan tiket pesawat dengan dua aktor: Pelanggan dan Admin.
-- Pelanggan harus memiliki akun untuk melakukan pemesanan.
-- Admin menggunakan akun yang telah ditentukan di dalam aplikasi dan tidak melalui registrasi pelanggan.
-- Pembayaran merupakan **simulasi**, bukan integrasi payment gateway.
-- E-tiket ditampilkan setelah status pemesanan berubah menjadi Dibayar.
-- Jadwal yang dikelola admin berisi pesawat, rute, dan waktu penerbangan. Tanggal keberangkatan dipilih pelanggan saat mencari atau memesan tiket.
-- Harga Ekonomi dan Bisnis diatur secara terpisah pada setiap rute, bukan dihitung menggunakan pengali otomatis.
-- Data disimpan di localStorage browser: data bersifat per-browser/per-perangkat, tidak dibagikan antarpengguna, dan hilang jika data situs browser dihapus. Karena tanpa server, aplikasi ini ditujukan sebagai prototype/demonstrasi, bukan sistem produksi.
+### Admin
+1. Dashboard ringkasan jumlah pesawat, rute, jadwal, dan pemesanan.
+2. Menambah dan menghapus data pesawat.
+3. Menambah dan menghapus data rute beserta harga kelas Ekonomi dan Bisnis.
+4. Menambah dan menghapus jadwal penerbangan.
+5. Melihat data pelanggan yang telah terdaftar.
+6. Melihat dan memantau seluruh data pemesanan.
 
----
+## 🧩 Kebutuhan Sistem
 
-## 🧩 Konsep Kelas dan Relasi
+### Kebutuhan Fungsional
 
-Aplikasi menerapkan pemrograman berorientasi objek (class JavaScript) dengan model utama berikut:
+| Kode | Kebutuhan |
+|---|---|
+| FR-01 | Sistem menyediakan registrasi akun Pelanggan. |
+| FR-02 | Sistem menyediakan login dan logout pengguna. |
+| FR-03 | Pelanggan dapat mencari penerbangan berdasarkan asal, tujuan, dan tanggal. |
+| FR-04 | Sistem menampilkan informasi penerbangan dan harga tiket. |
+| FR-05 | Pelanggan dapat memilih kelas kabin Ekonomi atau Bisnis. |
+| FR-06 | Pelanggan dapat melihat dan memilih kursi yang tersedia. |
+| FR-07 | Sistem membuat pemesanan dan menghitung total harga. |
+| FR-08 | Pelanggan dapat melakukan simulasi pembayaran. |
+| FR-09 | Sistem menampilkan e-tiket setelah pembayaran berhasil. |
+| FR-10 | Pelanggan dapat melihat riwayat dan membatalkan pemesanan. |
+| FR-11 | Admin dapat menambah dan menghapus data pesawat. |
+| FR-12 | Admin dapat menambah dan menghapus data rute serta harga tiket. |
+| FR-13 | Admin dapat menambah dan menghapus jadwal penerbangan. |
+| FR-14 | Admin dapat melihat data pelanggan dan pemesanan. |
+
+### Kebutuhan Non-Fungsional
+
+- **Keamanan:** kata sandi Pelanggan diproses menggunakan hash PBKDF2-SHA256 dan tampilan menggunakan mekanisme escape untuk mengurangi risiko XSS.
+- **Kemudahan penggunaan:** antarmuka menggunakan bahasa Indonesia dan navigasi berdasarkan peran pengguna.
+- **Kompatibilitas:** aplikasi dapat dijalankan melalui browser modern.
+- **Ketersediaan:** aplikasi dapat dipublikasikan sebagai situs statis melalui GitHub Pages.
+
+## 🏗️ Konsep PBO dan Model Sistem
+
+Aplikasi menggunakan class JavaScript untuk merepresentasikan entitas dan proses bisnis.
 
 | Class | Tanggung Jawab |
-|-------|----------------|
-| `Pelanggan` | Menyimpan identitas, informasi kontak, dan kata sandi pelanggan |
-| `Pesawat` | Menyimpan nama pesawat, maskapai, serta kapasitas kursi Ekonomi dan Bisnis |
-| `KelasKabin` | Kelas abstrak untuk mendefinisikan fasilitas dan perhitungan harga kelas kabin |
-| `KelasEkonomi` | Turunan `KelasKabin` untuk fasilitas dan harga kelas Ekonomi |
-| `KelasBisnis` | Turunan `KelasKabin` untuk fasilitas dan harga kelas Bisnis |
-| `Rute` | Menyimpan kota, bandara asal dan tujuan, jarak, serta harga tiap kelas |
-| `JadwalPenerbangan` | Menghubungkan pesawat dengan rute dan menyimpan waktu keberangkatan serta kedatangan |
-| `PemesananTiket` | Menyimpan data pemesanan, tanggal keberangkatan, kelas, kursi, total harga, metode pembayaran, dan status |
+|---|---|
+| `Pelanggan` | Menyimpan identitas dan informasi akun Pelanggan. |
+| `Pesawat` | Menyimpan informasi pesawat, maskapai, dan kapasitas kursi. |
+| `KelasKabin` | Menjadi kelas dasar abstrak untuk kelas kabin. |
+| `KelasEkonomi` | Mendefinisikan fasilitas dan harga kelas Ekonomi. |
+| `KelasBisnis` | Mendefinisikan fasilitas dan harga kelas Bisnis. |
+| `Rute` | Menyimpan kota, bandara, jarak, dan harga setiap kelas. |
+| `JadwalPenerbangan` | Menghubungkan pesawat dengan rute serta waktu penerbangan. |
+| `PemesananTiket` | Menyimpan detail pemesanan, kursi, harga, pembayaran, dan status tiket. |
+
+### Penerapan konsep PBO
+- **Encapsulation:** data dan perilaku dikelompokkan ke dalam class.
+- **Inheritance:** `KelasEkonomi` dan `KelasBisnis` merupakan turunan dari `KelasKabin`.
+- **Abstraction:** `KelasKabin` menjadi kelas dasar abstrak yang mendefinisikan perilaku kelas kabin.
+- **Polymorphism:** implementasi `get_fasilitas()` dan `hitung_harga()` berbeda pada masing-masing kelas kabin.
 
 ### Relasi Antarclass
-
+- Satu pesawat dapat digunakan oleh beberapa jadwal penerbangan.
+- Satu rute dapat digunakan oleh beberapa jadwal penerbangan.
+- Satu Pelanggan dapat memiliki beberapa pemesanan tiket.
+- Satu jadwal penerbangan dapat memiliki beberapa pemesanan tiket.
 - `KelasEkonomi` dan `KelasBisnis` mewarisi `KelasKabin`.
-- Satu `Pesawat` dapat digunakan pada beberapa `JadwalPenerbangan`.
-- Satu `Rute` dapat memiliki beberapa `JadwalPenerbangan`.
-- Satu `Pelanggan` dapat memiliki beberapa `PemesananTiket`.
-- Satu `JadwalPenerbangan` dapat memiliki beberapa `PemesananTiket`.
 
-```mermaid
-classDiagram
-    KelasKabin <|-- KelasEkonomi
-    KelasKabin <|-- KelasBisnis
-    Pesawat "1" --> "0..*" JadwalPenerbangan
-    Rute "1" --> "0..*" JadwalPenerbangan
-    Pelanggan "1" --> "0..*" PemesananTiket
-    JadwalPenerbangan "1" --> "0..*" PemesananTiket
+## 🗂️ Pembagian Tugas dan Diagram UML
 
-    class Pelanggan {
-        +kode_pelanggan
-        +nama
-        +email
-        +no_hp
-        +password
-        +get_info()
-    }
-    class Pesawat {
-        +kode_pesawat
-        +nama_pesawat
-        +maskapai
-        +kapasitas_ekonomi
-        +kapasitas_bisnis
-        +kapasitas_total
-        +get_info()
-    }
-    class KelasKabin {
-        <<abstract>>
-        +get_fasilitas()
-        +hitung_harga(rute)
-    }
-    class KelasEkonomi {
-        +get_fasilitas()
-        +hitung_harga(rute)
-    }
-    class KelasBisnis {
-        +get_fasilitas()
-        +hitung_harga(rute)
-    }
-    class Rute {
-        +kode_rute
-        +kota_asal
-        +bandara_asal
-        +kota_tujuan
-        +bandara_tujuan
-        +jarak_km
-        +harga_ekonomi
-        +harga_bisnis
-        +validasi_rute()
-        +get_info()
-    }
-    class JadwalPenerbangan {
-        +kode_jadwal
-        +kode_pesawat
-        +kode_rute
-        +waktu_berangkat
-        +waktu_tiba
-        +validasi_jadwal()
-        +get_info()
-    }
-    class PemesananTiket {
-        +kode_pemesanan
-        +tanggal_pesan
-        +tanggal_keberangkatan
-        +kelas_kabin
-        +daftar_kursi
-        +jumlah_penumpang
-        +total_harga
-        +metode_pembayaran
-        +status
-        +hitung_total()
-        +batalkan()
-        +bayar(metode)
-        +cetak_tiket()
-    }
-```
+Setiap anggota kelompok mengerjakan bagian proses sistem yang berbeda. Diagram UML yang disusun mencakup **Activity Diagram** dan **Sequence Diagram** untuk masing-masing anggota.
 
----
+| Anggota | Bagian yang dikerjakan | Diagram |
+|---|---|---|
+| **Mohammad Amartana Nibras** | Login dan autentikasi pengguna | Activity dan Sequence Diagram |
+| **Abhirama Randhu Pattra** | Manajemen pesawat, rute, dan jadwal oleh Admin | Activity dan Sequence Diagram |
+| **Bagus Widagdo** | Pencarian penerbangan dan pemesanan tiket | Activity dan Sequence Diagram |
+| **Zaki Rahul Fawas** | Pembayaran, penerbitan e-tiket, dan riwayat pemesanan | Activity dan Sequence Diagram |
 
-## 🏗️ Arsitektur Aplikasi
-
-Kode dipisahkan mengikuti pola **Model-View-Controller (MVC)** versi sederhana:
-
-| Bagian | File | Fungsi |
-|--------|------|--------|
-| **Models** | `js/models.js` | Class `Pelanggan`, `Pesawat`, `KelasKabin` (+ turunan), `Rute`, `JadwalPenerbangan`, `PemesananTiket`, exception, dan `Repo` (akses data berbasis objek) |
-| **Database** | `js/db.js` | Penyimpanan JSON di localStorage dan generator kode otomatis (`PSW-0001`, dst.) |
-| **Controllers** | `js/auth.js`, `js/app.js` | Login, registrasi, logout, sesi, hash kata sandi, routing, dan penanganan event |
-| **Views** | `js/view-auth.js`, `js/view-admin.js`, `js/view-pelanggan.js`, `js/ui.js`, `css/style.css` | Tampilan halaman autentikasi, admin, pelanggan, serta helper tampilan |
-
-Seluruh teks dari pengguna di-escape otomatis oleh template `h` pada `js/ui.js` untuk mencegah XSS.
-
----
-
-## 🗂️ Struktur Repositori
+## 🗂️ Struktur Repository
 
 ```text
-.
+sistem-pemesanan-tiket-online/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -214,18 +146,31 @@ Seluruh teks dari pengguna di-escape otomatis oleh template `h` pada `js/ui.js` 
 └── README.md
 ```
 
----
+### Penjelasan folder dan file
 
-## ⚙️ Teknologi yang Digunakan
+- `index.html`: halaman utama dan pemanggil seluruh file JavaScript.
+- `css/style.css`: pengaturan tampilan dan layout aplikasi.
+- `js/db.js`: penyimpanan data menggunakan localStorage.
+- `js/models.js`: definisi class, relasi objek, repository, dan logika model.
+- `js/ui.js`: helper untuk membangun tampilan dan memformat data.
+- `js/auth.js`: proses registrasi, login, logout, hash kata sandi, dan sesi.
+- `js/app.js`: pengaturan alur aplikasi, navigasi, dan event.
+- `js/view-auth.js`: tampilan autentikasi.
+- `js/view-admin.js`: tampilan dan fitur Admin.
+- `js/view-pelanggan.js`: tampilan dan fitur Pelanggan.
+- `tests/models.test.js`: pengujian unit untuk model dan logika aplikasi.
 
-- **HTML5** – struktur halaman.
-- **CSS3** – tampilan responsif (mendukung mode gelap).
-- **JavaScript (vanilla)** – logika aplikasi dan OOP berbasis class.
-- **localStorage** – penyimpanan data di browser.
-- **Web Crypto API** – hash kata sandi PBKDF2-SHA256.
-- **Git dan GitHub** – pengelolaan versi dan repositori kode.
+## 🛠️ Teknologi
 
----
+- **HTML5** — struktur halaman web.
+- **CSS3** — desain antarmuka dan tampilan responsif.
+- **JavaScript (Vanilla)** — logika aplikasi dan penerapan PBO.
+- **localStorage** — penyimpanan data pada browser.
+- **sessionStorage** — penyimpanan sesi login pada tab browser.
+- **Web Crypto API** — pemrosesan hash kata sandi menggunakan PBKDF2-SHA256.
+- **Node.js** — menjalankan pengujian unit.
+- **Git dan GitHub** — version control dan penyimpanan repository.
+- **GitHub Pages** — hosting aplikasi web statis.
 
 ## ▶️ Cara Menjalankan Aplikasi
 
@@ -236,67 +181,86 @@ git clone https://github.com/zeight28/sistem-pemesanan-tiket-online.git
 cd sistem-pemesanan-tiket-online
 ```
 
-### 2. Buka aplikasi
+### 2. Jalankan aplikasi
 
-Cara paling mudah: buka file `index.html` di browser.
+Disarankan menggunakan server lokal agar fitur Web Crypto API berjalan melalui localhost.
 
-Atau jalankan server lokal:
+Dengan Python:
 
 ```bash
 python -m http.server 8000
-# lalu buka http://localhost:8000
 ```
 
-### 3. (Opsional) Jalankan tes unit
+Kemudian buka alamat berikut di browser:
+
+```text
+http://localhost:8000
+```
+
+Aplikasi juga dapat dibuka melalui GitHub Pages:
+https://zeight28.github.io/sistem-pemesanan-tiket-online/
+
+### 3. Jalankan pengujian
+
+Pastikan Node.js telah terpasang, kemudian jalankan:
 
 ```bash
 node tests/models.test.js
 ```
 
----
-
-## 🔐 Akun Demo
+## 🔑 Akun Demo
 
 **Admin**
 - Username: `admin`
 - Password: `admin123`
 
 **Pelanggan**
-- Buat akun melalui tab Registrasi pada halaman login.
+- Buat akun melalui menu registrasi pada halaman login.
 
-Setelah login sebagai admin, tombol **Muat data contoh** di dashboard mengisi pesawat, rute, dan jadwal untuk mencoba aplikasi.
+Setelah masuk sebagai Admin, gunakan tombol **Muat data contoh** pada dashboard untuk menambahkan data pesawat, rute, dan jadwal demo.
 
-> Akun admin di atas merupakan kredensial bawaan untuk demonstrasi. Karena seluruh kode berjalan di browser, kredensial ini terlihat di kode sumber dan tidak aman untuk produksi.
+> **Catatan keamanan:** kredensial Admin di atas merupakan akun demo pada implementasi saat ini. Aplikasi ini masih berupa prototype sisi-klien; jangan gunakan kredensial atau penyimpanan ini untuk layanan produksi.
+
+## 💾 Penyimpanan Data dan Batasan
+
+- Data aplikasi saat ini disimpan di `localStorage` browser, bukan database server.
+- Data hanya tersedia pada browser dan perangkat tempat data dibuat. Data tidak otomatis tersinkronisasi antarperangkat atau antar pengguna.
+- Menghapus data situs/browser dapat menghapus data aplikasi.
+- Akun Admin demo saat ini disediakan di kode aplikasi dan tidak melalui registrasi Pelanggan.
+- Pembayaran hanya simulasi dan tidak terhubung ke bank, dompet digital, atau payment gateway.
+- Jadwal Admin menyimpan pesawat, rute, serta waktu keberangkatan dan kedatangan. Tanggal perjalanan dipilih Pelanggan ketika mencari penerbangan.
+- Harga Ekonomi dan Bisnis diatur secara terpisah pada masing-masing rute.
+- Ketersediaan kursi dibedakan berdasarkan jadwal, tanggal keberangkatan, dan kelas kabin.
+- Informasi penerbangan disimpan sebagai snapshot pada pemesanan agar riwayat tetap dapat ditampilkan ketika jadwal terkait dihapus.
+
+## 🌐 Deployment ke GitHub Pages
+
+1. Buka repository GitHub.
+2. Masuk ke **Settings → Pages**.
+3. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
+4. Pilih branch `main` dan folder `/ (root)`.
+5. Simpan pengaturan dan tunggu proses deployment selesai.
+6. Aplikasi dapat diakses melalui:
+   https://zeight28.github.io/sistem-pemesanan-tiket-online/
+
+## 📌 Status Fitur
+
+| Fitur | Status |
+|---|---|
+| Registrasi dan login Pelanggan | Selesai |
+| Login Admin demo | Selesai |
+| Dashboard Admin | Selesai |
+| Manajemen pesawat | Selesai |
+| Manajemen rute dan harga | Selesai |
+| Manajemen jadwal penerbangan | Selesai |
+| Pencarian penerbangan | Selesai |
+| Pemilihan kelas dan kursi | Selesai |
+| Pemesanan tiket | Selesai |
+| Simulasi pembayaran | Selesai |
+| E-tiket dan riwayat pemesanan | Selesai |
+| Pembatalan pemesanan | Selesai |
+| Pengujian unit model | Tersedia |
 
 ---
 
-## 🌐 Deployment
-
-Karena aplikasi statis, cukup aktifkan **GitHub Pages** pada repositori (Settings → Pages → Deploy from branch → `main` / root).
-
----
-
-## 📋 Status Pengerjaan
-
-| Komponen | Status |
-|----------|:------:|
-| Registrasi, login, dan logout | ✅ Tersedia |
-| Pengelolaan data pesawat | ✅ Tersedia |
-| Pengelolaan data rute dan harga Ekonomi/Bisnis | ✅ Tersedia |
-| Pengelolaan jadwal penerbangan | ✅ Tersedia |
-| Pencarian penerbangan | ✅ Tersedia |
-| Pemilihan kelas kabin dan kursi | ✅ Tersedia |
-| Pemesanan tiket | ✅ Tersedia |
-| Simulasi pembayaran | ✅ Tersedia |
-| E-tiket dan riwayat pemesanan | ✅ Tersedia |
-| Dashboard dan pemantauan admin | ✅ Tersedia |
-
----
-
-## 📝 Catatan Pengembangan
-
-- Kode identitas pesawat, rute, jadwal, pelanggan, dan pemesanan dibuat otomatis oleh aplikasi.
-- Harga tiket kelas Ekonomi dan Bisnis disimpan terpisah pada data rute.
-- Ketersediaan kursi dihitung berdasarkan jadwal penerbangan, tanggal keberangkatan, dan kelas kabin.
-- Pembayaran hanya simulasi dan tidak memproses transaksi keuangan sungguhan.
-- Riwayat pemesanan menyimpan snapshot data penerbangan sehingga tetap terbaca walau jadwal dihapus admin.
+**Sistem Pemesanan Tiket Pesawat** — proyek kelompok mata kuliah Pemrograman Berorientasi Objek.

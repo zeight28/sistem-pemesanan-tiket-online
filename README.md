@@ -2,7 +2,7 @@
 
 Aplikasi pemesanan tiket **pesawat** berbasis **HTML, CSS, dan JavaScript** (tanpa backend dan tanpa framework). Sistem ini menyediakan registrasi dan login pelanggan, pencarian penerbangan, pemilihan kelas kabin dan kursi (peta kursi interaktif), pemesanan tiket, simulasi pembayaran, hingga penerbitan e-tiket. Admin dapat mengelola data pesawat, rute, jadwal penerbangan, pelanggan, dan pemesanan.
 
-Data disimpan di **localStorage** browser, sehingga aplikasi cukup dibuka dari `index.html` atau dihosting sebagai situs statis [(misalnya GitHub Pages)](https://zeight28.github.io/sistem-pemesanan-tiket-online/).
+Data disimpan di **localStorage** browser, sehingga aplikasi cukup dibuka dari `index.html` atau dihosting sebagai situs statis [pesan tiket pesawawt](https://zeight28.github.io/sistem-pemesanan-tiket-online/).
 
 ---
 
